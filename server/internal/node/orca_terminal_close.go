@@ -302,7 +302,7 @@ func inspectOrcaCloseShell(ctx context.Context, owner orcaTerminalOwner, agentPI
 
 // orcaCloseInspector builds the execution-domain shell inspector with the node process table and birth marks.
 func orcaCloseInspector() orca.CloseInspector {
-	return orca.NewCloseInspector(hostproc.ListFunc(func(ctx context.Context) (map[int]hostproc.Proc, error) {
+	return orca.NewCloseInspector(hostproc.Lister(func(ctx context.Context) (map[int]hostproc.Proc, error) {
 		procs, err := listProcs(ctx)
 		if err != nil {
 			return nil, err
